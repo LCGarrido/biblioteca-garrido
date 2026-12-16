@@ -6,9 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Biblioteca Garrido</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="config.js"></script>
-  <script defer src="app.js"></script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  window.banco = window.supabase.createClient(
+    "https://rllpxultoszvtedefwkn.supabase.co",
+    "sb_publishable_Iu7PdXrvMk6n_gJ0-2xz5A_YsD8VY1v"
+  );
+</script>
+
+<script defer src="app.js"></script>
+
 </head>
 <body>
 
