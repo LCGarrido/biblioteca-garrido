@@ -1,0 +1,11 @@
+
+const SUPABASE_URL =
+  "https://rllpxultoszvtedefwkn.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_Iu7PdXrvMk6n_gJ0-2xz5A_YsD8VY1v";
+
+const banco = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
