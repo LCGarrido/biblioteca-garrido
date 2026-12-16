@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca Garrido</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>Biblioteca Garrido</h1>
+  <p>Acervo bibliográfico musical</p>
+</header>
+
+<main>
+
+  <p id="mensagem" role="status"></p>
+
+  <section id="login" class="painel login">
+    <h2>Acesso à biblioteca</h2>
+    <p>Entre com sua conta para consultar o acervo.</p>
+
+    <form id="formLogin">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" autocomplete="username" required>
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" required>
+
+      <button type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <section id="biblioteca" hidden>
+
+    <div class="barra">
+      <span id="usuario"></span>
+      <button id="sair" class="secundario">Sair</button>
+    </div>
+
+    <div class="estatisticas">
+      <article class="painel">
+        <span>Livros cadastrados</span>
+        <strong id="totalLivros">0</strong>
+      </article>
+      <article class="painel">
+        <span>Capítulos cadastrados</span>
+        <strong id="totalCapitulos">0</strong>
+      </article>
+      <article class="painel">
+        <span>Categorias musicais</span>
+        <strong id="totalCategorias">0</strong>
+      </article>
+    </div>
+
+    <section class="painel">
+      <h2 id="tituloFormulario">Cadastrar livro</h2>
+
+      <form id="formLivro">
+        <input type="hidden" id="livroId">
+
+        <label for="titulo">Título</label>
+        <input id="titulo" required>
+
+        <label for="autor">Autor</label>
+        <input id="autor" required>
+
+        <label for="ano">Ano de publicação</label>
+        <input id="ano" type="number" step="1">
+
+        <label for="categoria">Estilo musical / Categoria</label>
+        <input id="categoria" list="categorias">
+        <datalist id="categorias"></datalist>
+
+        <div class="barra">
+          <button type="submit">Salvar livro</button>
+          <button type="button" id="cancelarLivro" class="secundario">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="painel">
+      <h2>Consultar acervo</h2>
+
+      <input id="pesquisa" placeholder="Pesquisar título, autor ou capítulo...">
+
+      <div class="filtros">
+        <select id="filtroCategoria" aria-label="Categoria">
+          <option value="">Todas as categorias</option>
+        </select>
+
+        <select id="ordenacao" aria-label="Ordenação">
+          <option value="titulo">Título (A–Z)</option>
+          <option value="autor">Autor (A–Z)</option>
+          <option value="ano">Ano de publicação</option>
+          <option value="recentes">Mais recentes</option>
+        </select>
+
+        <button id="atualizar" class="secundario">Atualizar</button>
+      </div>
+
+      <p id="resultados"></p>
+      <div id="listaLivros"></div>
+    </section>
+
+    <section id="areaCapitulos" class="painel" hidden>
+      <h2 id="nomeLivro"></h2>
+
+      <form id="formCapitulo">
+        <input type="hidden" id="capituloId">
+
+        <label for="numeroCapitulo">Número do capítulo</label>
+        <input type="number" id="numeroCapitulo" min="0" step="1">
+
+        <label for="tituloCapitulo">Título do capítulo</label>
+        <input id="tituloCapitulo" required>
+
+        <div class="barra">
+          <button type="submit">Salvar capítulo</button>
+          <button type="button" id="cancelarCapitulo" class="secundario">Limpar</button>
+        </div>
+      </form>
+
+      <div id="listaCapitulos"></div>
+      <button id="fecharCapitulos" class="secundario">Fechar capítulos</button>
+    </section>
+
+  </section>
+
+</main>
+
+<footer>Biblioteca Garrido · Acervo particular</footer>
+
+</body>
+</html>
